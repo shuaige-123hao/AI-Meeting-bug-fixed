@@ -1,0 +1,8 @@
+## 基于AI-Meeting项目bug修改，以及一个MCP接入
+
+- 接入 MCP 岗位检索能力到面试评分环节，完成返回结果解析与上下文拼接。"admin\src\main\resources\liteflow\用户答案评分20261215083949.yml"
+- 修复「回答不知道 → 低分 → 规则强制追问」的死循环：移除 LiteFlow 低分裁决节点 `LowScoreJudgeNode` 及其规则链引用，改为 AI 自主判断是否追问，并约束 AI 在低分/空回答时固定返回「不追问」，实现「不知道即跳过并给参考答案」，避免无效追问与重复 AI 调用。"admin\src\main\resources\liteflow\用户答案评分20261215083949.yml
+- 修改前
+<img width="1820" height="1024" alt="cdaaa9cb980665b73eee147613c95ddd" src="https://github.com/user-attachments/assets/4f5685f4-ee7b-4716-817d-88eac6b34c73" />
+修改后
+<img width="2275" height="1279" alt="622529e07ceeffaf7b530fc94ef0d6d3" src="https://github.com/user-attachments/assets/6a3f4b24-0f44-4b2d-a819-bc14cf84a964" />
